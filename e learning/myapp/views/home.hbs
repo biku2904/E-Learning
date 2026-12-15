@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>E-Learning Dashboard</title>
+  <link rel="stylesheet" href="/stylesheets/home.css" />
+</head>
+<body>
+  <div class="app">
+
+    <!-- Top bar -->
+    <header class="topbar">
+      <div class="brand"><span class="brand-icon">&#128214;</span> E-Learning</div>
+      <label class="search">
+        <span>&#9906;</span>
+        <input type="text" placeholder="Search here!" />
+        <span class="mic">&#127908;</span>
+      </label>
+      <div class="top-actions">
+        <div class="theme-toggle" id="themeToggle">
+          <button class="active" data-theme="dark" aria-label="Dark">&#9728;</button>
+          <button data-theme="light" aria-label="Light">&#9790;</button>
+        </div>
+
+       
+
+        <button class="round" aria-label="Notifications">&#128276;</button>
+        <button class="round" aria-label="Settings">&#9881;</button>
+        
+       <!-- GOOGLE ACCOUNT MENU -->
+<div class="account-menu">
+
+    <button class="avatar" id="profileBtn">
+        <img id="googlePhoto" src="https://upload.wikimedia.org/wikipedia/commons/9/99/Sample_User_Icon.png?utm_source=commons.wikimedia.org&utm_campaign=index&utm_content=original" alt="Profile">
+    </button>
+
+    <div class="account-dropdown" id="accountDropdown">
+
+        <div class="account-info">
+            <strong id="googleName">Student</strong>
+        </div>
+
+        <hr>
+
+        <button data-account-page="profile">
+            👤 My Profile
+        </button>
+        
+        <button  id="logout">
+            🚪 Logout
+        </button>
+
+    </div>
+</div>
+<!-- ========================================================== -->
+
+      </div>
+    </header>
+
+    <div class="body">
+      <!-- Sidebar -->
+      <aside class="sidebar">
+        <ul id="menu">
+          <li class="active" data-page="dashboard"><i>&#9638;</i> Dashboard</li>
+          <li data-page="courses"><i>&#9776;</i> Courses</li>
+          <li data-page="resources"><i>&#128193;</i> Resources</li>
+          <li data-page="streaks"><i>&#128293;</i> Streaks</li>
+          <li data-page="schedule"><i>&#128197;</i> Schedule</li>
+          <li data-page="messages"><i>&#9993;</i> Messages</li>
+          <li data-page="Quiz"><i>🧠</i> Quiz</li>
+          <li data-page="game"><i>🎮</i> Break Game</li>
+          <li data-page="planner"><i>🗓️</i> Planner</li>
+          <li data-page="ai-assistant"><i>🤖</i> AI Assistant</li>
+        </ul>
+      </aside>
+
+      <!-- Content -->
+      <main class="content">
+
+        <div class="welcome-row">
+          <div class="welcome">
+            <span class="sun">&#9728;</span>
+            <div>
+              <small>Welcome Back!</small>
+              <strong> Code Tysons </strong>
+            </div>
+          </div>
+          <div class="date-chip">
+            <b id="dayNum">--</b>
+            <div><strong id="dayName">--</strong><small id="monthYear">--</small></div>
+          </div>
+          <div class="clock-bar">
+            <div class="top-clock">
+              <span id="digitalTime">00:00:00</span>
+              <small id="digitalDate"></small>
+            </div>
+          </div>
+        </div>
+
+        <!-- ===== PAGE: Dashboard ===== -->
+        <div class="cards page active" id="page-dashboard">
+
+          <!-- Activity -->
+          <section class="card activity">
+            <div class="card-head">
+              <h3>Activity</h3>
+              <select id="rangeSelect">
+                <option>Weekly</option>
+                <option>Monthly</option>
+              </select>
+            </div>
+            <div class="big-row">
+              <div class="big"><strong id="hoursSpent">0</strong><small>Hours Spent</small></div>
+              <p class="note">This data was obtained in the last 7 days</p>
+            </div>
+
+            <div class="chart-wrap" id="chartWrap">
+              <svg id="chart" viewBox="0 0 300 130"></svg>
+              <div class="tooltip" id="tooltip">82 Hours</div>
+            </div>
+            <div class="x-axis"><span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span></div>
+            <div class="legend"><span><i class="dot purple"></i>This Week</span><span><i class="dot orange"></i>Last Week</span></div>
+          </section>
+
+          <!-- Progress -->
+          <section class="card progress">
+            <div class="card-head"><h3>Progress</h3><button class="dots" aria-label="More">&bull;&bull;&bull;</button></div>
+            <div class="big-row">
+              <div class="big"><strong id="totalActivity">0</strong><small>Total Activity</small></div>
+              <p class="note">This data was obtained in the last 7 days</p>
+            </div>
+
+            <div class="rings">
+              <div class="ring" data-value="75" data-color="#4fd1a1"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="40"/><circle class="fg" cx="50" cy="50" r="40"/></svg><span>0%</span></div>
+              <div class="ring" data-value="45" data-color="#7c4dff"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="40"/><circle class="fg" cx="50" cy="50" r="40"/></svg><span>0%</span></div>
+              <div class="ring" data-value="58" data-color="#f5a623"><svg viewBox="0 0 100 100"><circle class="bg" cx="50" cy="50" r="40"/><circle class="fg" cx="50" cy="50" r="40"/></svg><span>0%</span></div>
+            </div>
+
+            <div class="summary">
+              <div><strong class="green" data-count="34">0</strong><small>In Progress</small></div>
+              <div><strong class="purple" data-count="72">0</strong><small>Completed</small></div>
+              <div><strong class="orange" data-count="18">0</strong><small>Upcoming</small></div>
+            </div>
+          </section>
+
+          <!-- Course -->
+          <section class="card course">
+            <div class="card-head"><h3>Course</h3><button class="dots" aria-label="More">&bull;&bull;&bull;</button></div>
+            <h4>Build A Navigation Hierarchy</h4>
+            <div class="tags">
+              <span class="tag t-purple">UI Design</span>
+              <span class="tag t-green">App</span>
+              <span class="tag t-orange">Illustration</span>
+            </div>
+            <p class="desc">Designing a navigation hierarchy is crucial for organizing course content effectively. Learn how to strategically build a navigation structure to enhance the learning experience.</p>
+
+            <div class="course-box">
+              <div>
+                <small>Participants</small>
+                <div class="people"><i></i><i></i><i></i><em>+8</em></div>
+              </div>
+              <div class="prog">
+                <small>Progress</small>
+                <div class="pbar"><div id="courseBar" data-value="78"></div><b>78%</b></div>
+              </div>
+            </div>
+            <button class="outline" id="continueBtn">Continue Learning &rarr;</button>
+          </section>
+
+          <!-- By platform -->
+          <section class="card platform">
+            <h3>By Platform</h3>
+            <ul>
+              <li><span class="pi" style="color:#5b8cff">&#10022;</span><div><strong>Artistic Algorithms</strong><small>19 lessons</small></div><b>0 h</b></li>
+              <li><span class="pi" style="color:#ff5c7a">&#10033;</span><div><strong>Cirno Creations</strong><small>23 lessons</small></div><b>0 h</b></li>
+              <li><span class="pi" style="color:#4fd1a1">&#10047;</span><div><strong>Futuristic Pixelworks</strong><small>9 lessons</small></div><b>0 h</b></li>
+              <li><span class="pi" style="color:#f5a623">&#9998;</span><div><strong>Visionaries Painters</strong><small>15 lessons</small></div><b>0 h</b></li>
+            </ul>
+          </section>
+
+          <!-- Schedule -->
+          <section class="card schedule">
+            <div class="card-head"><h3>Schedule</h3><select id="scheduleDate"><option></option></select></div>
+            <div class="sched-grid">
+              <article>
+                <h5>UI/UX Design Principles for Mobile Applications</h5>
+                <small>11:30 pm - 12:30 am</small>
+                <div class="tags"><span class="tag t-purple">Dashboard</span><span class="tag t-red">Design</span></div>
+                <div class="person"><i class="p1"></i><div><strong>Brielle Dionne</strong><small>UI/UX Designer</small></div></div>
+              </article>
+              <article>
+                <h5>Shape Product Research, Design, and UX Testing</h5>
+                <small>12:30 am - 1:45 am</small>
+                <div class="tags"><span class="tag t-green">Marketing</span><span class="tag t-red">Strategy</span></div>
+                <div class="person"><i class="p2"></i><div><strong>Aurelia Chantria</strong><small>Product Designer</small></div></div>
+              </article>
+              <article>
+                <h5>A Guide to Successful Project Development</h5>
+                <small>3:00 am - 4:30 am</small>
+                <div class="tags"><span class="tag t-orange">Website</span><span class="tag t-purple">Wireframe</span></div>
+                <div class="person"><i class="p3"></i><div><strong>Everleigh Jamila</strong><small>Finance Manager</small></div></div>
+              </article>
+            </div>
+          </section>
+
+        </div>
+
+        <!-- ===== PAGE: Courses ===== -->
+        <section class="page" id="page-courses">
+          <div id="crs-list-view" class="crs-view active">
+            <h2 class="page-title">Courses</h2>
+            <div class="crs-toolbar">
+              <input id="crs-search" type="search" placeholder="Search courses or topics" autocomplete="off" />
+              <div id="crs-chips" class="crs-chips"></div>
+            </div>
+            <div id="crs-grid" class="crs-grid"></div>
+          </div>
+
+          <div id="crs-detail-view" class="crs-view">
+            <button id="crs-back" class="outline sm crs-back" type="button">&larr; All courses</button>
+            <div id="crs-detail"></div>
+          </div>
+        </section>
+
+        <!-- ===== PAGE: Tutorials ===== -->
+
+
+        <!-- ===== PAGE: Resources ===== -->
+        <section class="page" id="page-resources">
+          <h2 class="page-title">Resources</h2>
+          <h3 class="res-heading">Core Science</h3>
+          <div class="tile-grid">
+            <article class="card tile"><h4>&#128196; Engineering Mathematics</h4><small>PDF</small><a class="outline sm" href="pdfs/engineering-mathematics.pdf" target="_blank" rel="noopener">Open PDF</a></article>
+            <article class="card tile"><h4>&#128196; Engineering Physics</h4><small>PDF</small><a class="outline sm" href="pdfs/engineering-physics.pdf" target="_blank" rel="noopener">Open PDF</a></article>
+            <article class="card tile"><h4>&#128196; Engineering Chemistry</h4><small>PDF</small><a class="outline sm" href="pdfs/engineering-chemistry.pdf" target="_blank" rel="noopener">Open PDF</a></article>
+          </div>
+          <h3 class="res-heading">Electrical & Electronics</h3>
+          <div class="tile-grid">
+            <article class="card tile"><h4>&#128196; Basic Electrical Engineering</h4><small>PDF</small><a class="outline sm" href="pdfs/basic-electrical-engineering.pdf" target="_blank" rel="noopener">Open PDF</a></article>
+            <article class="card tile"><h4>&#128196; Electronics Engineering</h4><small>PDF</small><a class="outline sm" href="pdfs/electronics-engineering.pdf" target="_blank" rel="noopener">Open PDF</a></article>
+            <article class="card tile"><h4>&#128196; Control Systems</h4><small>PDF</small><a class="outline sm" href="pdfs/control-systems.pdf" target="_blank" rel="noopener">Open PDF</a></article>
+            <article class="card tile"><h4>&#128196; Signals and Systems</h4><small>PDF</small><a class="outline sm" href="pdfs/signals-and-systems.pdf" target="_blank" rel="noopener">Open PDF</a></article>
+          </div>
+          <h3 class="res-heading">Programming</h3>
+          <div class="tile-grid">
+            <article class="card tile"><h4>&#128196; Computer Programming</h4><small>PDF</small><a class="outline sm" href="pdfs/computer-programming.pdf" target="_blank" rel="noopener">Open PDF</a></article>
+          </div>
+          <h3 class="res-heading">Mechanical Engineering</h3>
+          <div class="tile-grid">
+            <article class="card tile"><h4>&#128196; Engineering Mechanics</h4><small>PDF</small><a class="outline sm" href="pdfs/engineering-mechanics.pdf" target="_blank" rel="noopener">Open PDF</a></article>
+            <article class="card tile"><h4>&#128196; Engineering Drawing</h4><small>PDF</small><a class="outline sm" href="pdfs/engineering-drawing.pdf" target="_blank" rel="noopener">Open PDF</a></article>
+            <article class="card tile"><h4>&#128196; Strength of Materials</h4><small>PDF</small><a class="outline sm" href="pdfs/strength-of-materials.pdf" target="_blank" rel="noopener">Open PDF</a></article>
+            <article class="card tile"><h4>&#128196; Materials Science</h4><small>PDF</small><a class="outline sm" href="pdfs/materials-science.pdf" target="_blank" rel="noopener">Open PDF</a></article>
+            <article class="card tile"><h4>&#128196; Manufacturing Processes</h4><small>PDF</small><a class="outline sm" href="pdfs/manufacturing-processes.pdf" target="_blank" rel="noopener">Open PDF</a></article>
+            <article class="card tile"><h4>&#128196; Machine Design</h4><small>PDF</small><a class="outline sm" href="pdfs/machine-design.pdf" target="_blank" rel="noopener">Open PDF</a></article>
+            <article class="card tile"><h4>&#128196; Thermodynamics</h4><small>PDF</small><a class="outline sm" href="pdfs/thermodynamics.pdf" target="_blank" rel="noopener">Open PDF</a></article>
+            <article class="card tile"><h4>&#128196; Heat Transfer</h4><small>PDF</small><a class="outline sm" href="pdfs/heat-transfer.pdf" target="_blank" rel="noopener">Open PDF</a></article>
+            <article class="card tile"><h4>&#128196; Fluid Mechanics</h4><small>PDF</small><a class="outline sm" href="pdfs/fluid-mechanics.pdf" target="_blank" rel="noopener">Open PDF</a></article>
+          </div>
+          <h3 class="res-heading">Civil & Environmental</h3>
+          <div class="tile-grid">
+            <article class="card tile"><h4>&#128196; Structural Analysis</h4><small>PDF</small><a class="outline sm" href="pdfs/structural-analysis.pdf" target="_blank" rel="noopener">Open PDF</a></article>
+            <article class="card tile"><h4>&#128196; Environmental Engineering</h4><small>PDF</small><a class="outline sm" href="pdfs/environmental-engineering.pdf" target="_blank" rel="noopener">Open PDF</a></article>
+          </div>
+          <h3 class="res-heading">Management</h3>
+          <div class="tile-grid">
+            <article class="card tile"><h4>&#128196; Project Management</h4><small>PDF</small><a class="outline sm" href="pdfs/project-management.pdf" target="_blank" rel="noopener">Open PDF</a></article>
+          </div>
+        </section>
+
+        <!-- ===== PAGE: Streaks ===== -->
+        <section class="page" id="page-streaks">
+          <h2 class="page-title">Streaks</h2>
+
+          <div class="card streak-hero">
+            <div class="streak-flame" aria-hidden="true">🔥</div>
+            <div class="streak-stat"><strong id="st-current">0</strong><small>Day streak</small></div>
+            <div class="streak-stat"><strong id="st-longest">0</strong><small>Longest streak</small></div>
+            <div class="streak-stat"><strong id="st-badges">0 / 7</strong><small>Badges earned</small></div>
+          </div>
+
+          <div class="card streak-card">
+            <h3>Today</h3>
+            <p id="st-today-note" class="streak-note-text"></p>
+            <div class="streak-actions">
+              <button id="st-class" class="outline sm streak-toggle" type="button" aria-pressed="false">Attended class</button>
+              <button id="st-study" class="outline sm streak-toggle" type="button" aria-pressed="false">Studied today</button>
+            </div>
+            <p id="st-msg" class="streak-msg" aria-live="polite"></p>
+          </div>
+
+          <div class="card streak-card">
+            <h3>Last 14 days</h3>
+            <div id="st-days" class="streak-days"></div>
+            <div class="streak-legend">
+              <span><i class="streak-day full"></i>Full day</span>
+              <span><i class="streak-day partial"></i>Class or study</span>
+            </div>
+          </div>
+
+          <div class="card streak-card">
+            <h3>Badges</h3>
+            <div id="st-badge-grid" class="badge-grid"></div>
+          </div>
+
+          <p class="streak-footnote">A day counts when you attend class or study. Days with both count as full days.</p>
+        </section>
+
+        <!-- ===== PAGE: Schedule ===== -->
+        <section class="page" id="page-schedule">
+          <h2 class="page-title">Schedule</h2>
+
+          <h3 class="res-heading">Weekly timetable</h3>
+          <div class="card tt-card" id="timetable"></div>
+
+          <h3 class="res-heading">2027 academic calendar</h3>
+          <div class="card cal-card" id="calendar"></div>
+        </section>
+
+        <!-- ===== PAGE: Messages ===== -->
+        <section class="page" id="page-messages">
+          <h2 class="page-title">Messages</h2>
+          <div class="card list-card">
+            <ul class="rows">
+              <li><span class="pi">B</span><div><strong>Brielle Dionne</strong><small>Don't forget tomorrow's workshop!</small></div><small>2m</small></li>
+              <li><span class="pi">A</span><div><strong>Aurelia Chantria</strong><small>I shared the research notes with you.</small></div><small>1h</small></li>
+              <li><span class="pi">E</span><div><strong>Everleigh Jamila</strong><small>Can we move the meeting to 3 am?</small></div><small>Yesterday</small></li>
+            </ul>
+          </div>
+        </section>
+
+        <!-- ===== PAGE: BREAK GAME ===== -->
+        <section class="page" id="page-game">
+          <div class="game-container">
+
+            <div class="game-head">
+              <div>
+                <h2 class="page-title">Calm Break</h2>
+                <p class="game-sub">Match the pairs at your own pace. No timer, no pressure.</p>
+              </div>
+              <span class="game-count">Breaks completed: <b id="breaksDone">0</b></span>
+            </div>
+
+            <div class="card game-card-wrap">
+              <div class="game-stats">
+                <span>Moves: <b id="gameMoves">0</b></span>
+                <span>Pairs: <b id="gamePairs">0 / 6</b></span>
+              </div>
+
+              <div id="game-board" class="game-board"></div>
+
+              <p id="game-message" class="game-message">Tap a card to flip it.</p>
+
+              <div class="game-actions">
+                <button id="game-restart" class="outline sm" type="button">New Board</button>
+                <a href="#dashboard" class="outline sm game-back">Back to Study</a>
+              </div>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ===== PAGE: STUDY PLANNER & WELLBEING ===== -->
+        <section class="page" id="page-planner">
+          <h2 class="page-title">Planner &amp; Wellbeing</h2>
+
+          <div class="planner-grid">
+            <div class="card planner-section">
+              <h3>Add a task</h3>
+              <form id="task-form" class="planner-form">
+                <label>Task
+                  <input id="task-title" type="text" placeholder="e.g. Engineering Maths assignment" required />
+                </label>
+                <label>Deadline
+                  <input id="task-deadline" type="date" required />
+                </label>
+                <label>Estimated hours
+                  <input id="task-hours" type="number" min="0.5" step="0.5" value="2" required />
+                </label>
+                <button class="outline" type="submit">Add task</button>
+              </form>
+
+              <div class="capacity-row">
+                <label for="capacity">Hours per day I can study</label>
+                <input id="capacity" type="number" min="0.5" max="12" step="0.5" value="3" />
+              </div>
+            </div>
+
+            <div class="card planner-section">
+              <h3>Daily check-in</h3>
+              <form id="checkin-form" class="planner-form">
+                <label>Sleep last night (hours)
+                  <input id="ci-sleep" type="number" min="0" max="14" step="0.5" value="7" required />
+                </label>
+                <label>Study hours yesterday
+                  <input id="ci-study" type="number" min="0" max="16" step="0.5" value="3" required />
+                </label>
+                <label>Energy today
+                  <select id="ci-energy">
+                    <option value="high">High</option>
+                    <option value="medium" selected>Medium</option>
+                    <option value="low">Low</option>
+                  </select>
+                </label>
+                <label>Mood (1 = stressed, 5 = great)
+                  <input id="ci-mood" type="number" min="1" max="5" value="4" required />
+                </label>
+                <button class="outline" type="submit">Save check-in</button>
+              </form>
+            </div>
+          </div>
+
+          <div class="card planner-section">
+            <h3>Today's plan</h3>
+            <p id="plan-note" class="planner-note"></p>
+            <ul id="plan-list" class="rows"></ul>
+          </div>
+
+          <div class="card planner-section">
+            <h3>All tasks</h3>
+            <ul id="task-list" class="rows"></ul>
+          </div>
+
+          <div class="card planner-section">
+            <div class="card-head">
+              <h3>Burnout early warning</h3>
+              <span id="burnout-level" class="tag t-purple">Not enough data</span>
+            </div>
+            <div class="burnout-meter"><div id="burnout-bar"></div></div>
+            <p id="burnout-text" class="planner-note"></p>
+            <ul id="burnout-tips" class="burnout-tips"></ul>
+          </div>
+        </section>
+
+        <!-- ===== PAGE: AI ENGINEERING QUIZ ===== -->
+        <section class="page" id="page-Quiz">
+          <div class="Quiz-container">
+
+            <!-- Start screen -->
+            <div id="Quiz-start-screen" class="Quiz-box">
+              <div class="Quiz-icon">🧠</div>
+              <h1>Engineering Quiz</h1>
+              <p>Choose your subject and test your knowledge. Your answers and marks are shown at the end of the quiz.</p>
+
+              <label for="quiz-subject">Select Engineering Subject</label>
+              <select id="quiz-subject" class="quiz-select">
+                <option value="Engineering Mathematics">📐 Engineering Mathematics</option>
+                <option value="Engineering Physics">⚡ Engineering Physics</option>
+                <option value="Engineering Chemistry">🧪 Engineering Chemistry</option>
+                <option value="C Programming">💻 C Programming</option>
+                <option value="C++ Programming">💻 C++ Programming</option>
+                <option value="Python Programming">🐍 Python Programming</option>
+                <option value="Web Development">🌐 Web Development</option>
+                <option value="Database Management Systems">🗄️ DBMS</option>
+                <option value="Electrical Engineering">🔌 Electrical Engineering</option>
+                <option value="Mechanical Engineering">⚙️ Mechanical Engineering</option>
+                <option value="Artificial Intelligence and Machine Learning">🤖 AI & Machine Learning</option>
+                <option value="Computer Networks">🌐 Computer Networks</option>
+              </select>
+
+              <div class="Quiz-info">
+                <div><strong>50</strong><span>Questions</span></div>
+                <div><strong>4</strong><span>Options</span></div>
+                <div><strong>1</strong><span>Mark each</span></div>
+              </div>
+
+              <p id="quiz-loading" class="quiz-loading" style="display:none;">🤖 Gemini AI is generating your questions...</p>
+              <p id="quiz-error" class="quiz-error"></p>
+
+              <button id="start-Quiz-btn" class="Quiz-btn" type="button">Generate &amp; Start Quiz →</button>
+            </div>
+
+            <!-- Question screen -->
+            <div id="quiz-question-screen" class="Quiz-box" style="display:none;">
+              <div class="Quiz-top">
+                <span id="question-number">Question 1 of 50</span>
+                <span id="Quiz-score">Score: 0</span>
+              </div>
+
+              <p id="quiz-subject-name"></p>
+
+              <div class="Quiz-progress">
+                <div id="Quiz-progress-bar"></div>
+              </div>
+
+              <h2 id="question-text"></h2>
+              <div id="answer-options" class="answer-options"></div>
+              <p id="answer-feedback"></p>
+
+              <div class="quiz-navigation">
+                <button id="previous-question-btn" class="outline sm" type="button" disabled>← Previous</button>
+                <button id="next-question-btn" class="Quiz-btn" type="button" disabled>Next →</button>
+              </div>
+            </div>
+
+            <!-- Result screen -->
+            <div id="quiz-result-screen" class="Quiz-box" style="display:none;">
+              <div class="Quiz-icon">🏆</div>
+              <h1>Quiz Completed!</h1>
+              <p id="result-message">Great job!</p>
+
+              <div class="result-score">
+                <strong id="final-score">0 / 50</strong>
+                <span id="final-percentage">0%</span>
+              </div>
+
+              <div class="result-details">
+                <div><strong id="correct-count">0</strong><span>Correct</span></div>
+                <div><strong id="wrong-count">0</strong><span>Wrong</span></div>
+              </div>
+
+              <h3 class="quiz-section-title">Marks by difficulty</h3>
+              <div id="quiz-marks" class="quiz-marks"></div>
+
+              <div id="quiz-review" class="quiz-review"></div>
+
+              <button id="restart-Quiz-btn" class="Quiz-btn" type="button">Retake Quiz ↻</button>
+            </div>
+
+          </div>
+        </section>
+
+        <!-- ===== PAGE: AI ASSISTANT ===== -->
+        <section class="page" id="page-ai-assistant">
+          <div class="ai-container">
+
+            <div class="ai-header">
+              <div class="ai-avatar">🤖</div>
+              <div class="ai-header-info">
+                <h2>E-Learning AI Assistant</h2>
+                <p>Your personal engineering study assistant</p>
+                <span class="ai-status">● Online</span>
+              </div>
+            </div>
+
+            <div class="ai-chat-box">
+              <div class="ai-chat-messages" id="ai-chat-messages">
+                <div class="ai-message bot">
+                  <div class="message-avatar">🤖</div>
+                  <div class="message-content">
+                    <strong>AI Assistant</strong>
+                    <p>Hello! 👋 Welcome to E-Learning. I can help you with Engineering Mathematics, Physics, Programming, DBMS, and other subjects. What would you like to learn today?</p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="ai-suggestions">
+                <button type="button" class="ai-suggestion" data-question="Explain Engineering Mathematics in easy steps">📐 Mathematics</button>
+                <button type="button" class="ai-suggestion" data-question="Explain Python programming for beginners">💻 Programming</button>
+                <button type="button" class="ai-suggestion" data-question="Explain Artificial Intelligence and Machine Learning">🤖 AI &amp; ML</button>
+                <button type="button" class="ai-suggestion" data-question="Help me prepare for engineering exams">📚 Exam Help</button>
+              </div>
+
+              <form id="ai-chat-form" class="ai-chat-form">
+                <input type="text" id="ai-user-input" placeholder="Ask your question here..." autocomplete="off" required />
+                <button type="submit" id="ai-send-btn">Send ➤</button>
+              </form>
+
+              <p class="ai-footer">Powered by Google Gemini AI</p>
+            </div>
+
+          </div>
+        </section>
+
+      </main>
+    </div>
+  </div>
+
+  <script src="/javascripts/quiz-bank.js"></script>
+  <script src="/javascripts/streaks.js"></script>
+  <script src="/javascripts/schedule.js"></script>
+  <script src="/javascripts/ai-assistant.js"></script>
+  <script src="/javascripts/courses.js"></script>
+  <script type="module" src="/javascripts/home.js"></script>
+  <script src="/javascripts/menu.js"></script>
+  <script src="/javascripts/notifications.js"></script>
+</body>
+</html>
